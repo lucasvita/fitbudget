@@ -1,0 +1,6 @@
+{% if pin_path %}
+  {% assign share_url = page.url | absolute_url | uri_escape %}
+  {% assign share_media = pin_path | absolute_url | uri_escape %}
+  {% assign share_desc = page.pin_description | default: page.description | default: page.title | uri_escape %}
+  <a class="pin-button" href="https://www.pinterest.com/pin/create/button/?url={{ share_url }}&amp;media={{ share_media }}&amp;description={{ share_desc }}" target="_blank" rel="noopener noreferrer">Pin it</a>
+{% endif %}
