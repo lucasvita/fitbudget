@@ -1,0 +1,30 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+description: "Practical guides on calorie deficits, body measurements, grocery budgets, meal cost, fitness habits, workout logs, and printable versus digital trackers."
+image: /assets/images/social-card.png
+---
+<div class="blog-index">
+  <header class="hero">
+    <p class="kicker">FitBudgetPrints</p>
+    <h1>Blog</h1>
+    <p class="lede">Field notes for people tracking food, measurements, training, and grocery spending. Each guide is a method, not a plan: what to write down, which formula to use, and what to ignore.</p>
+  </header>
+  <ul class="guide-list">
+    {% for post in site.posts %}
+    <li>
+      <a class="thumb-link" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+        {% if post.image.path %}
+        <img src="{{ post.image.path | relative_url }}" alt="" width="1000" height="1500">
+        {% endif %}
+      </a>
+      <div>
+        <p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        <p>{{ post.description }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</div>

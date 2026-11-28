@@ -1,0 +1,77 @@
+---
+layout: default
+title: Fitness and grocery tracking guides
+description: "Guides and simple Google Sheets and printable trackers for calorie budgets, body measurements, habits, workouts, and grocery spending from FitBudgetPrints."
+image: /assets/images/social-card.png
+---
+<div class="home">
+  <section class="hero">
+    <p class="kicker">Google Sheets and printable PDFs</p>
+    <h1>Track calories, training, and grocery spending without a complicated system.</h1>
+    <p class="lede">FitBudgetPrints makes digital trackers for people who want a record they can keep: estimated calories, body measurements, habits, workouts, and grocery costs. This site shows how to use those logs. It does not hand out meal plans, calorie prescriptions, or promised results.</p>
+    <p class="hero-actions">
+      <a class="button" href="{{ '/blog/' | relative_url }}">Read the blog</a>
+      <a class="button button-ghost" href="https://www.etsy.com/shop/FitBudgetPrints">Visit the shop</a>
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="shop-heading">
+    <div class="section-head">
+      <h2 id="shop-heading">Trackers in the shop</h2>
+      <a href="https://www.etsy.com/shop/FitBudgetPrints">Shop on Etsy</a>
+    </div>
+    <div class="product-grid">
+      {% for product in site.data.products %}
+      <article class="product-card">
+        <h3><a href="{{ product.url }}">{{ product.name }}</a></h3>
+        <p>{{ product.summary }}</p>
+        <a class="button" href="{{ product.url }}">View on Etsy</a>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="guides-heading">
+    <div class="section-head">
+      <h2 id="guides-heading">Latest guides</h2>
+      <a href="{{ '/blog/' | relative_url }}">All posts</a>
+    </div>
+    <ul class="guide-list">
+      {% for post in site.posts limit: 4 %}
+      <li>
+        <a class="thumb-link" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+          {% if post.image.path %}
+          <img src="{{ post.image.path | relative_url }}" alt="" width="1000" height="1500">
+          {% endif %}
+        </a>
+        <div>
+          <p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          <p>{{ post.description }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="start-heading">
+    <h2 id="start-heading">A quieter way to keep score</h2>
+    <ol class="steps">
+      <li>
+        <span>01</span>
+        <strong>Pick one record.</strong>
+        <p>A calorie log, a tape measure, a short habit list, a workout page, or a grocery ceiling. One file you will open beats five you will not.</p>
+      </li>
+      <li>
+        <span>02</span>
+        <strong>Use the same method.</strong>
+        <p>Same columns, same landmarks, same unit. A consistent estimate teaches you more than a perfect day you never repeat.</p>
+      </li>
+      <li>
+        <span>03</span>
+        <strong>Review once a week.</strong>
+        <p>Read averages, gaps, and notes. Leave single noisy days in the log and out of the verdict.</p>
+      </li>
+    </ol>
+  </section>
+</div>

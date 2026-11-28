@@ -1,0 +1,61 @@
+# GitHub Pages project site: https://lucasvita.github.io/fitbudget/
+# Keep plugins inside the GitHub Pages whitelist so the default builder can run.
+title: FitBudgetPrints
+tagline: Google Sheets and printable trackers for calories, measurements, habits, and grocery budgets.
+description: >-
+  Practical guides on calorie tracking, body measurements, workout logs,
+  habit trackers, and grocery budgets, plus Google Sheets and printable
+  PDF trackers from FitBudgetPrints.
+url: "https://lucasvita.github.io"
+baseurl: "/fitbudget"
+lang: en_US
+timezone: America/New_York
+
+author:
+  name: FitBudgetPrints
+  url: "https://www.etsy.com/shop/FitBudgetPrints"
+
+logo: /assets/images/logo-mark.png
+
+social:
+  name: FitBudgetPrints
+  links:
+    - https://www.etsy.com/shop/FitBudgetPrints
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+feed:
+  path: feed.xml
+  posts_limit: 20
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /blog/:title/
+      author: FitBudgetPrints
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/social-card.png
+
+# Replaces Jekyll's default exclude list. Keep vendor here so local gems are not copied into the site.
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - scripts
+  - node_modules
+  - .bundle
+  - .gitignore

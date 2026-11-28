@@ -1,0 +1,9 @@
+{% assign product = site.data.products | where: "id", include.id | first %}
+{% if product %}
+<aside class="callout">
+  <p class="callout-kicker">From the shop</p>
+  <p class="callout-title">{{ product.name }}</p>
+  <p>{{ product.summary }}</p>
+  <p class="callout-action"><a class="button" href="{{ product.url }}">View on Etsy</a></p>
+</aside>
+{% endif %}
