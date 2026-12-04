@@ -1,0 +1,25 @@
+Como trocar o botão "Comprar agora" pela URL de checkout da Kiwify
+==================================================================
+
+Em cada página de produto (por exemplo planilhas/deficit-calorico/index.html)
+há um botão com href="#comprar". Quando o produto existir na Kiwify:
+
+1. Abra o arquivo index.html daquela planilha.
+2. Localize o comentário HTML que começa com "CHECKOUT:".
+3. No <a id="comprar" ...>, troque:
+     href="#comprar"
+     data-checkout-url=""
+   pelas URLs reais, por exemplo:
+     href="https://pay.kiwify.com.br/XXXX"
+     data-checkout-url="https://pay.kiwify.com.br/XXXX"
+4. Faça a mesma troca no segundo botão "Comprar agora" no final da página
+   (esse não tem id, para não repetir o âncora).
+5. O atributo data-checkout-product identifica o produto:
+     deficit-calorico
+     peso-medidas
+     treino-cargas-habitos
+     controle-financeiro
+     combo-completo
+
+A página inicial (planilhas/index.html) não tem botão de compra; ela só
+lista as planilhas e aponta para cada página de produto.
