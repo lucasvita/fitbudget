@@ -313,7 +313,14 @@ h3 { margin: 0 0 0.4rem; font-size: 1.18rem; }
   font-size: 1.15rem;
   color: var(--green-dark);
 }
-.product-card .button { align-self: flex-start; margin-top: auto; }
+.product-card .card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+.product-card .button { align-self: auto; margin-top: 0; }
 
 .note { margin: 0.35rem 0 0; font-size: 0.95rem; color: var(--green-dark); }
 
