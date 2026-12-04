@@ -1,0 +1,46 @@
+name: Decode OG images
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".og-b64/**"
+      - ".github/workflows/decode-og-images.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode base64 JPGs into planilhas/imagens
+        run: |
+          set -euo pipefail
+          mkdir -p planilhas/imagens
+          for f in .og-b64/*.jpg.b64; do
+            out="planilhas/imagens/$(basename "$f" .b64)"
+            base64 -d "$f" > "$out"
+            file "$out"
+          done
+      - name: Verify JPEG magic bytes
+        run: |
+          set -euo pipefail
+          for f in planilhas/imagens/og_*.jpg; do
+            if [ "$(head -c 3 "$f" | xxd -p)" != "ffd8ff" ]; then
+              echo "Not a JPEG: $f"; exit 1
+            fi
+          done
+          sha256sum planilhas/imagens/og_*.jpg
+      - name: Commit decoded images
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add planilhas/imagens/og_*.jpg
+          if git diff --cached --quiet; then
+            echo "No changes"; exit 0
+          fi
+          git commit -m "Add OG share images 1200x630 (decoded from base64)"
+          git push origin HEAD:main
